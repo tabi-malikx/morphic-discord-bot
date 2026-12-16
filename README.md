@@ -2,30 +2,62 @@
 
 # Morphic
 
-**Discord Moderation Bot · Project showcase**
+**Discord Moderation & Community Bot · Discord project**
 
-A Discord moderation bot project for online communities.
+Morphic is the Discord bot built for the Anamorphic Studios community server. It handles moderation and day-to-day community features with slash commands, buttons and embeds. It is a Discord project, separate from Muhammad Tayyab's games and web apps — see the full [project portfolio](https://github.com/tabi-malikx).
 
-| Project | Details |
+> This repository publishes the Morphic source, sanitized: the real bot token, server/channel/role IDs and warning data are not included. Configure your own values in `.env` (see `.env.example`).
+
+## Features
+
+**Moderation slash commands** (`commands/`):
+
+| Command | What it does |
 | --- | --- |
-| Developer | Muhammad Tayyab |
-| Progress | Project showcase |
-| Tools / focus | Discord · Community moderation |
-| Repository contents | Project documentation and repository configuration |
+| `/warn` | Warn a member and record it |
+| `/warnings` | View a member's warnings |
+| `/removewarn` | Remove a warning by number |
+| `/timeout` | Time a member out for a number of minutes |
+| `/kick` | Kick a member |
+| `/ban` | Ban a member |
+| `/clear` | Bulk-delete messages |
+| `/rolepanel` | Post the self-role panel |
+| `/ticketpanel` | Post the support ticket panel |
 
-## Project focus
+Moderation actions are logged to a moderation-logs channel.
 
-- Discord moderation and community tooling.
-- A separate project from the wider community manager.
+**Community features** (`index.js`):
 
-## Repository status
+- Welcome embed when a member joins, plus member join/leave logging
+- Self-role buttons (Coding, 3D Art, Animation, Game Design, Audio)
+- Support ticket system with ticket categories and a support role
+- Bot/member log channels
 
-This repository is a public project overview. Bot source code and configuration have not been uploaded.
+Warnings are stored in `warnings.json` (starts empty; the file in this repo contains no real data).
 
-## Media
+## Tech stack
 
-See the [media guide](./media/README.md) for the project captures to add.
+- Node.js (CommonJS)
+- [discord.js](https://discord.js.org/) v14
+- dotenv for configuration
 
----
+## Setup
 
-[All projects](https://github.com/tabi-malikx) · [Project catalogue](https://github.com/tabi-malikx/tabi-malikx#selected-projects)
+1. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications), add a bot, and enable the **Server Members** and **Message Content** privileged intents.
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Copy `.env.example` to `.env` and fill in your bot token, client ID, guild ID, and your own channel/role IDs (enable Developer Mode in Discord, then right-click a channel/role → Copy ID). Never commit `.env`.
+4. Register the slash commands to your server, then start the bot:
+
+   ```bash
+   npm run deploy
+   npm start
+   ```
+
+## Related project
+
+Guildwarden, the multi-server successor built around Morphic's feature set, lives in [discord-community-manager](https://github.com/tabi-malikx/discord-community-manager).
