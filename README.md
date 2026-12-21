@@ -60,4 +60,4 @@ Warnings are stored in `warnings.json` (starts empty; the file in this repo cont
 
 ## Related project
 
-Guildwarden, the multi-server successor built around Morphic's feature set, lives in [discord-community-manager](https://github.com/tabi-malikx/discord-community-manager).
+Guildwarden, the multi-server successor built around Morphic's feature set, lives in [guildwarden](https://github.com/tabi-malikx/guildwarden).
