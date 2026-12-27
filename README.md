@@ -37,7 +37,7 @@ Warnings are stored in `warnings.json` (starts empty; the file in this repo cont
 
 ## Tech stack
 
-- Node.js (CommonJS)
+- Node.js 18 or newer (CommonJS; required by discord.js v14)
 - [discord.js](https://discord.js.org/) v14
 - dotenv for configuration
 
