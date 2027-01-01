@@ -43,7 +43,7 @@ Warnings are stored in `warnings.json` (starts empty; the file in this repo cont
 
 ## Setup
 
-1. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications), add a bot, and enable the **Server Members** and **Message Content** privileged intents.
+1. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications), add a bot, and enable the **Server Members** privileged intent (used for the welcome and join/leave logging). The **Message Content** intent is not needed — the bot works through slash commands and buttons and never reads message text.
 2. Install dependencies:
 
    ```bash
